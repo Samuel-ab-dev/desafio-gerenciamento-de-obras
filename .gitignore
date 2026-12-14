@@ -4,7 +4,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+.env
+.env.*
+!.env.example
+
 .apt_generated
 .classpath
 .factorypath
@@ -13,7 +16,6 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
 .idea
 *.iws
 *.iml
