@@ -11,6 +11,10 @@ public class CPFConstraintValidator implements ConstraintValidator<CpfAnnotation
             return true;
         }
 
+        if (!cpf.matches("[0-9.\\-/\\s]+")) {
+            return false;
+        }
+
         String digits = cpf.replaceAll("\\D", "");
 
         if (digits.length() != 11 || digits.matches("(\\d)\\1{10}")) {
@@ -30,7 +34,7 @@ public class CPFConstraintValidator implements ConstraintValidator<CpfAnnotation
     private static int calcDigit(String digits, int length, int startWeight) {
         int sum = 0;
         for (int i = 0; i < length; i++) {
-            sum += digits.charAt(i) - '0' * (startWeight - i);
+            sum += (digits.charAt(i) - '0') * (startWeight - i);
         }
         int remainder = sum % 11;
         return remainder < 2 ? 0 : 11 - remainder;

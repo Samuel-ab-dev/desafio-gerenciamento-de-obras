@@ -5,7 +5,7 @@ import com.seleste.gerenciamento_de_obras.api.infrastructure.entity.AuthorEntity
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-public class AuthorCountryValidator
+public class AuthorEntityCountryValidator
         implements ConstraintValidator<AuthorCountryValidation, AuthorEntity> {
     @Override
     public boolean isValid(AuthorEntity author, ConstraintValidatorContext context) {
@@ -13,12 +13,18 @@ public class AuthorCountryValidator
             return true;
         }
 
+        boolean isBrazilian = "BR".equalsIgnoreCase(author.getCountry());
+
+        boolean hasCpf = author.getCpf() != null
+                && !author.getCpf().isBlank();
+
         if ("BR".equalsIgnoreCase(author.getCountry())) {
-            if (author.getCpf() != null ||
-                    !author.getCpf().isBlank()) {
+            if (isBrazilian && !hasCpf) {
                 context.disableDefaultConstraintViolation();
+
                 context.buildConstraintViolationWithTemplate(
-                                context.getDefaultConstraintMessageTemplate())
+                                "CPF é obrigatório para autores brasileiros"
+                        )
                         .addPropertyNode("cpf")
                         .addConstraintViolation();
 
