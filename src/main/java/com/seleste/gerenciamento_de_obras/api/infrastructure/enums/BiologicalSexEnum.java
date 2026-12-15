@@ -7,6 +7,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 public enum BiologicalSexEnum {
-    M,
-    F
+    MALE,
+    FEMALE
 }
